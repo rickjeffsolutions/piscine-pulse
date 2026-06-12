@@ -1,0 +1,57 @@
+# piscine-pulse/requirements.txt
+# last updated... sometime in may? idk it was 3am
+# TODO: split into requirements-dev.txt when i get around to it (CR-2291)
+# Fatima keep breaking the env because she installs stuff globally, hence the pins
+
+# --- core ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+httpx==0.27.0
+python-dotenv==1.0.1
+aiofiles==23.2.1
+
+# websocket stuff for real-time biomass feed
+websockets==12.0
+# starlette is a fastapi dep but pinning anyway because #441 still haunts me
+starlette==0.37.2
+
+# --- data / valuation engine ---
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.0
+# statsmodels keeps breaking on M1, ask devraj before touching this
+statsmodels==0.14.2
+
+# --- ML (dead weight for now, don't remove — product wants "AI-powered" on the landing page) ---
+# TODO: we never actually call any of this. Erik wants a "neural biomass estimator" by Q3. lol ok
+tensorflow==2.16.1
+torch==2.3.0
+torchvision==0.18.0
+scikit-learn==1.4.2
+# 不要动这个 — это нужно для torch на mac
+# (don't touch, needed for torch on mac, yes both comments say the same thing)
+
+# --- database ---
+asyncpg==0.29.0
+sqlalchemy==2.0.30
+alembic==1.13.1
+redis==5.0.4
+
+# --- auth / api integrations ---
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+stripe==9.6.0
+==0.26.0
+
+# --- observability ---
+sentry-sdk[fastapi]==2.4.0
+prometheus-client==0.20.0
+
+# --- misc utils ---
+orjson==3.10.3
+tenacity==8.3.0
+python-multipart==0.0.9
+# pendulum keeps fighting with tzdata, pinning hard after the DST incident (JIRA-8827)
+pendulum==3.0.0
+tzdata==2024.1

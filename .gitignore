@@ -1,0 +1,131 @@
+# piscine-pulse .gitignore
+# started this at like 1am don't judge the structure
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# venv / env stuff
+.env
+.env.*
+!.env.example
+venv/
+env/
+ENV/
+.venv/
+.virtualenv/
+
+# --- secrets (deixa de ser burro e não commita isso) ---
+secrets.yaml
+secrets.json
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account*.json
+*_credentials.json
+gcp_key*.json
+.gcloud/
+
+# --- IDE garbage ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- jupyter (Kenji uses these, I don't, but whatever) ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- logs ---
+*.log
+logs/
+log/
+# TODO: maybe keep error logs? ask Sofia about the underwriter audit req #CR-2291
+*.out
+
+# --- local config overrides ---
+config.local.*
+local_settings.py
+local.toml
+
+# --- database stuff ---
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
+# не трогать — production dump от 4 мая лежит где-то здесь
+
+# --- build / dist ---
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+nosetests.xml
+test-results/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# --- docker leftovers ---
+docker-compose.override.yml
+.docker/
+
+# --- terraform (we might not even use this, idk, Rami suggested it) ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+.terraformrc
+terraform.rc
+
+# --- node (frontend widget thing, CR-2408) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+.nuxt/
+dist/
+
+# --- misc junk ---
+*.tmp
+*.temp
+*.bak
+*.orig
+scratch/
+tmp/
+temp/
+# 왜 이게 여기 있는지 모르겠는데 지우면 안 됨
+archived_models/
+old/
